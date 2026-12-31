@@ -42,3 +42,5 @@ npm test
 ```
 
 MIT license. Contributions are welcome using synthetic records only. Please avoid real employee details, device identifiers, secrets, passwords or access credentials.
+
+Procurement figures are whole Indian rupees (INR / ₹). Procurement CSV exports label amounts `amount_inr`; the stored `cost` field and legacy programmatic export remain unchanged.

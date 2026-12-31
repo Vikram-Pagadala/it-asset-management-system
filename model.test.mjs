@@ -30,3 +30,5 @@ test('license allocation cannot exceed seats',()=>assert.throws(()=>M.upsert(s()
 test('valid stock update and totals',()=>{let x=M.upsert(s(),'stock',{...s().stock[0],quantity:20});assert.equal(M.summarize(x).low,0);assert.equal(s().stock[0].quantity,3)});
 test('dashboard counts reflect seed data',()=>{assert.deepEqual(M.summarize(s()),{assets:5,assigned:1,available:2,repairs:1,renewals:1,warranty:1,low:1,checklists:0})});
 test('CSV quote and formula safety',()=>{const text=M.csvRows([{label:'=1+1',note:'a,"b"'}]);assert.match(text,/"'=1\+1","a,""b"""/)});
+
+test('procurement export identifies INR amounts without altering stored cost or legacy export',()=>{assert.match(M.csv(s(),'orders',{inrHeaders:true}),/amount_inr/);assert.match(M.csv(s(),'orders'),/cost/);});

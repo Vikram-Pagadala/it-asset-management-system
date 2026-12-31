@@ -9,3 +9,5 @@
 7. **Staff & payroll.** Open the Staff & payroll button above the page for sample employees, leave requests, shifts and illustrative payroll. No real pay computation or transfer.
 8. **Reports & export.** Export CSV for a collection; checklist CSV is in its own screen. Use WhatsApp drafts for generic opt-in messaging—copy or choose a recipient in WhatsApp yourself. No automatic sharing.
 9. **Appearance and guide.** Choose Light, Dark or System in the header and use the theme toggle. Explore guide opens the control-specific tour. Reset sample asset records in Settings preserves the separate workforce workspace.
+
+Procurement figures are whole Indian rupees (INR / ₹). Procurement CSV exports label amounts `amount_inr`; the stored `cost` remains unchanged.
