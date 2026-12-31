@@ -47,3 +47,5 @@ Procurement figures are whole Indian rupees (INR / ₹). Procurement CSV exports
 
 ### Report workspace
 Reports & export now includes inclusive date filters on purchased, event, expected, or checklist asset purchased dates; view filtered status totals, download escaped INR CSV, or use browser Print / Save PDF. Empty results disable export and print. Existing full collection exports remain available.
+
+The public workspace uses a Dentora-inspired cobalt/slate design system with light/dark tokens, responsive navigation, illustrated IT operations hero, accessible controls, and data-driven reports. The server edition is a separate branch.

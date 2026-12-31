@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import * as M from './model.mjs';
 const a='AG-001';const t='onboarding';const s=()=>M.seed();
 test('seed validated and sample login exact',()=>{assert.deepEqual(M.validate(s()),s());assert(M.login(' ADMIN@ASSETGRID.COM ','Admin#9999'));assert(!M.login(M.SAMPLE_EMAIL,'Admin#3696'))});
@@ -35,3 +36,5 @@ test('procurement export identifies INR amounts without altering stored cost or 
 
 test('reports derive exact inclusive dates, statuses and INR totals without invented dates',()=>{const a=M.report(s(),'assets','2026-05-01','2026-05-01');assert.equal(a.total,1);assert.equal(a.rows[0].reference,'AG-001');assert.equal(a.statuses['In stock'],1);assert.equal(M.report(s(),'history','2026-12-15','2026-12-15').total,1);const p=M.report(s(),'orders','2027-01-12','2027-01-12');assert.equal(p.amountInr,3500);assert.match(M.reportCsv(p),/amount_inr/);assert.equal(M.report(s(),'checklists').total,0);assert.throws(()=>M.report(s(),'assets','2027-01-01','2026-01-01'));assert.throws(()=>M.report(s(),'assets','2026-02-29'));});
 test('report CSV escapes quotes and formula prefixes',()=>{const x=M.seed();x.assets[0].label='=1,"sample"';const r=M.report(x,'assets','2026-05-01','2026-05-01');assert.match(M.reportCsv(r),/"'=1,""sample"""/);});
+
+test('Dentora-inspired AssetGrid visual layer preserves the app and accessible controls',()=>{const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');const css=readFileSync(new URL('./assetgrid-design.css',import.meta.url),'utf8');const app=readFileSync(new URL('./app.mjs',import.meta.url),'utf8');assert.ok(html.includes('assetgrid-design.css?v=20270104-dentora'));assert.ok(css.includes('data-theme=dark'));assert.ok(css.includes('prefers-reduced-motion'));assert.ok(css.includes('focus-visible'));assert.ok(css.includes('@media(max-width:767px)'));assert.ok(app.includes('hero-actions'));assert.ok(app.includes('assetgrid-hero.svg'));assert.ok(app.includes('data-go="checklists"'));});
