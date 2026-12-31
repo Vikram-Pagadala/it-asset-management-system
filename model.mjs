@@ -42,3 +42,20 @@ const csvCell=v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r\n]/.te
 export function csvRows(rows){if(!rows.length)return '';const keys=Object.keys(rows[0]);return [keys.map(csvCell).join(','),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n')+'\r\n'}
 export function csv(s,k,{inrHeaders=false}={}){assert(collections.includes(k),'Unknown export collection');return csvRows(inrHeaders&&k==='orders'?s[k].map(({cost,...record})=>({...record,amount_inr:cost})):s[k])}
 export function checklistCsv(s,id,t){const c=checklist(s,id,t);return csvRows(items(t).map(i=>({asset:id,template:templates[t].label,category:groupLabels[i.group],item:i.label,mandatory:i.required?'Yes':'No',status:c.values[i.id]||'Pending',completed:c.completed?'Yes':'No'})))}
+
+/** Reports derive only from persisted local records. Checklist dates are asset purchase dates, not invented review dates. */
+export const reportKinds={assets:{label:'Asset inventory',dateLabel:'Purchased date'},history:{label:'Lifecycle activity',dateLabel:'Event date'},checklists:{label:'Saved checklist progress',dateLabel:'Asset purchased date'},orders:{label:'Procurement',dateLabel:'Expected date'}};
+export function report(s,kind='assets',from='',to=''){
+ assert(Object.hasOwn(reportKinds,kind),'Choose a report type');
+ assert((!from||validDate(from))&&(!to||validDate(to))&&(!from||!to||from<=to),'Choose a valid date range');
+ const inside=d=>(!from||d>=from)&&(!to||d<=to);
+ const asset=id=>s.assets.find(a=>a.id===id);
+ let rows=[];
+ if(kind==='assets')rows=s.assets.filter(a=>inside(a.purchased)).map(a=>({reference:a.id,name:a.label,date:a.purchased,status:a.status,category:a.category,location:a.location}));
+ if(kind==='history')rows=s.history.filter(a=>inside(a.date)).map(a=>({reference:a.id,name:asset(a.asset)?.label||a.asset,date:a.date,status:a.action,holder:a.holder,note:a.note}));
+ if(kind==='checklists')rows=Object.entries(s.checklists).flatMap(([key,c])=>{const [id,t]=key.split('|'),a=asset(id);if(!a||!inside(a.purchased))return [];const p=checkProgress(t,c);return [{reference:id,name:a.label,date:a.purchased,status:c.completed?'Completed':'In progress',template:templates[t].label,reviewed:p.answered,total:p.total,failed:p.fail,mandatory_not_passed:p.required}];});
+ if(kind==='orders')rows=s.orders.filter(a=>inside(a.expected)).map(a=>({reference:a.id,name:a.label,date:a.expected,status:a.status,vendor:a.vendor,quantity:a.quantity,amount_inr:a.cost}));
+ const statuses=Object.create(null);for(const r of rows)statuses[r.status]=(statuses[r.status]||0)+1;
+ return {kind,from,to,dateLabel:reportKinds[kind].dateLabel,rows,statuses,total:rows.length,amountInr:kind==='orders'?rows.reduce((n,r)=>n+r.amount_inr,0):null};
+}
+export function reportCsv(reportResult){return csvRows(reportResult.rows)}

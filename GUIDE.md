@@ -11,3 +11,5 @@
 9. **Appearance and guide.** Choose Light, Dark or System in the header and use the theme toggle. Explore guide opens the control-specific tour. Reset sample asset records in Settings preserves the separate workforce workspace.
 
 Procurement figures are whole Indian rupees (INR / ₹). Procurement CSV exports label amounts `amount_inr`; the stored `cost` remains unchanged.
+
+Open Reports & export, choose the report and inclusive date range, then Export report CSV or Print / Save PDF. Checklist reports use the asset purchased date because no review date is stored. Full collection CSV remains separate.

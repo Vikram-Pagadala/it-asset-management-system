@@ -44,3 +44,6 @@ npm test
 MIT license. Contributions are welcome using synthetic records only. Please avoid real employee details, device identifiers, secrets, passwords or access credentials.
 
 Procurement figures are whole Indian rupees (INR / ₹). Procurement CSV exports label amounts `amount_inr`; the stored `cost` field and legacy programmatic export remain unchanged.
+
+### Report workspace
+Reports & export now includes inclusive date filters on purchased, event, expected, or checklist asset purchased dates; view filtered status totals, download escaped INR CSV, or use browser Print / Save PDF. Empty results disable export and print. Existing full collection exports remain available.

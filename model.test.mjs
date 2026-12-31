@@ -32,3 +32,6 @@ test('dashboard counts reflect seed data',()=>{assert.deepEqual(M.summarize(s())
 test('CSV quote and formula safety',()=>{const text=M.csvRows([{label:'=1+1',note:'a,"b"'}]);assert.match(text,/"'=1\+1","a,""b"""/)});
 
 test('procurement export identifies INR amounts without altering stored cost or legacy export',()=>{assert.match(M.csv(s(),'orders',{inrHeaders:true}),/amount_inr/);assert.match(M.csv(s(),'orders'),/cost/);});
+
+test('reports derive exact inclusive dates, statuses and INR totals without invented dates',()=>{const a=M.report(s(),'assets','2026-05-01','2026-05-01');assert.equal(a.total,1);assert.equal(a.rows[0].reference,'AG-001');assert.equal(a.statuses['In stock'],1);assert.equal(M.report(s(),'history','2026-12-15','2026-12-15').total,1);const p=M.report(s(),'orders','2027-01-12','2027-01-12');assert.equal(p.amountInr,3500);assert.match(M.reportCsv(p),/amount_inr/);assert.equal(M.report(s(),'checklists').total,0);assert.throws(()=>M.report(s(),'assets','2027-01-01','2026-01-01'));assert.throws(()=>M.report(s(),'assets','2026-02-29'));});
+test('report CSV escapes quotes and formula prefixes',()=>{const x=M.seed();x.assets[0].label='=1,"sample"';const r=M.report(x,'assets','2026-05-01','2026-05-01');assert.match(M.reportCsv(r),/"'=1,""sample"""/);});
