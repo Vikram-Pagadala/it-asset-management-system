@@ -1,10 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>AssetGrid | IT asset management</title><link rel="icon" href="./mark.svg"><script src="./theme.js"></script><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./workforce.css"><link rel="stylesheet" href="./wa-drafts.css?v=20261229"><link rel="stylesheet" href="./motion.css?v=20261231-motion"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>AssetGrid | IT asset management</title><link rel="icon" href="./mark.svg"><script src="./theme.js"></script><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./workforce.css"><link rel="stylesheet" href="./wa-drafts.css?v=20261229"><link rel="stylesheet" href="./motion.css?v=20261231-motion"><style id="ui-clarity">/* Dentora-inspired visual hierarchy and responsive containment; no application logic changed. */
+body :is(main,.content,.view,.shell,.panel,.card,.metric,.stat,.insight-card,.sectionhead,.section-head,.page-head,.panel-heading,.overview-grid,.insight-grid,.dashboard,.table-wrap,.tablewrap,.table-scroll,.check-group){min-width:0;box-sizing:border-box}
+body :is(h1,h2,h3,strong,.brand,.metric,.stat,.badge,.chip){overflow-wrap:anywhere}
+body :is(button,input,select,textarea){box-sizing:border-box;max-width:100%}
+body :is(button,select,input:not([type=checkbox]):not([type=radio]),textarea){min-height:44px}
+body button{white-space:normal;overflow-wrap:anywhere}
+body :is(dialog[open]){max-width:calc(100vw - 16px);overscroll-behavior:contain;overflow-wrap:anywhere}
+body :is(#editor,#edit-dialog,#dialog):not(.apple-modal)[open]{max-width:100vw}
+body :is(dialog[open] header,dialog .dialog-top,dialog .dialog-head,dialog .tour-top,dialog .actions,dialog .dialog-actions,dialog .tour-actions,dialog .workspace-guide-actions){min-width:0;flex-wrap:wrap;gap:8px}
+body :is(dialog input,dialog select,dialog textarea){min-width:0;width:100%}
+body :is(dialog input[type=checkbox],dialog input[type=radio]){width:auto;min-height:20px}
+body :is(.wa-drafts-card,.wf-mount,.wa-drafts-intro,.wf-copy,.wf-head,.wf-actions){min-width:0;max-width:100%;overflow-wrap:anywhere}
+body :is(.wa-drafts-card,.wf-mount){box-shadow:none}
+body :is(.table-wrap,.tablewrap,.table-scroll){max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+body :is(.table-wrap,.tablewrap,.table-scroll) td{overflow-wrap:anywhere}
+body :is(.table-wrap,.tablewrap,.table-scroll) td > :is(button,input,select,span,div,a,strong){min-width:0;max-width:100%;overflow-wrap:anywhere}
+body :is(.apple-tools,.apple-table-tools,.table-tools,.apple-chart-tools,.apple-widget-tools,.tour-header-actions,.actions,.quick-actions){gap:8px;flex-wrap:wrap;min-width:0}
+body :is(.apple-tools,.apple-table-tools,.table-tools,.apple-chart-tools,.apple-widget-tools,.actions) > *{min-width:0;max-width:100%}
+body :is(.apple-widget-tools,.apple-chart-tools,.apple-chart-ui) button,body #apple-widget-toggle{border-radius:10px!important;min-height:44px!important;font:inherit;font-weight:650;line-height:1.2;cursor:pointer;letter-spacing:0}
+body #apple-widget-toggle{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;margin:12px 0 16px;box-shadow:none!important}
+body :is(.workspace-login-card,.entry-card,.access-form) :is(#workspace-login-error,#login-error,#access-message):empty{display:none!important;margin:0!important}
+body .ui-password-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;min-width:0}
+body .ui-password-row input{width:100%!important;margin:0!important;min-width:0}
+body .ui-password-row button.ui-show-password{min-height:44px!important;width:auto!important;font:inherit;font-size:.79rem;font-weight:650;margin:0!important;padding:8px 10px!important;background:transparent!important;box-shadow:none!important;white-space:normal}
+body :is(.workspace-login-card,.entry-card,.access-form) .ui-theme-line{display:grid;gap:6px;margin:12px 0 0;font-weight:650;font-size:.86rem}
+body :is(.workspace-login-card,.entry-card,.access-form) .ui-theme-line select{width:100%;min-height:44px}
+body :is(.workspace-login-card,.entry-card,.access-form) .workspace-privacy{margin-top:10px;line-height:1.6}
+body :is(#workspace,#workspace-login,#entry,#access)[hidden],html body.apple-fieldwork #workspace[hidden],html body.apple-fieldwork #entry[hidden]{display:none!important}
+body :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline-offset:3px}
+@media(max-width:767px){
+ body :is(.apple-bar,.topbar,.apple-tools,.apple-table-tools,.table-tools,.tour-header-actions,.sectionhead,.section-head,.page-head,.panel-heading){max-width:100%;min-width:0;flex-wrap:wrap!important;gap:8px!important}
+ body :is(.apple-tabs,.apple-bottom) :is(a,button){min-width:0;overflow-wrap:anywhere;line-height:1.2}
+ body :is(.apple-tabs,.apple-bottom){max-width:100vw}
+ body :is(.table-wrap,.tablewrap,.table-scroll) td[data-label]::before{min-width:0;overflow-wrap:anywhere}
+ body :is(.table-wrap,.tablewrap,.table-scroll) td[data-label="Actions"]{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center}
+ body :is(.table-wrap,.tablewrap,.table-scroll) td[data-label="Actions"]::before{flex-basis:100%;text-align:left}
+ body :is(.table-wrap,.tablewrap,.table-scroll) td[data-label="Actions"] > *{flex:1 1 auto;min-width:44px}
+ body :is(.table-wrap,.tablewrap,.table-scroll) td > :is(button,select,input,span,div,a,strong){min-width:0;max-width:100%}
+ body :is(.wa-drafts-card,.wf-mount){max-width:100%;min-width:0}
+ body dialog[open]{max-height:calc(100dvh - 24px)}
+ body :is(#editor,#edit-dialog,#dialog):not(.apple-modal)[open]{max-height:100dvh}
+}
+@media(max-width:380px){body .ui-password-row{grid-template-columns:minmax(0,1fr)}body .ui-password-row button.ui-show-password{width:100%!important;text-align:left}}
+@media(prefers-reduced-motion:reduce){body :is(.ui-password-row,.ui-show-password,#apple-widget-toggle){animation:none!important;transition:none!important}}
+:root{--ui-panel-edge:#e0e5ec;--ui-soft-depth:0 7px 24px #17203309}
+:root[data-theme=dark]{--ui-panel-edge:#354358;--ui-soft-depth:0 7px 20px #0003}
+body :is(.panel,.metric,.check-group){border-color:var(--ui-panel-edge)!important;box-shadow:var(--ui-soft-depth)!important}
+body :is(#access,.access-art,.access-form,.content,#workspace,#main){min-width:0}
+body #access{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+body #login-form .ui-show-password{color:var(--text)!important;border:1px solid var(--border)!important}
+body .access-form label{margin-bottom:6px}body #login-form{gap:8px}
+body .check-group .check-row button:not([aria-pressed=true]){background:var(--bg);border-color:transparent;color:var(--text)}
+body .check-group .check-row button:not([aria-pressed=true]):hover{background:var(--tint);border-color:var(--border)}
+body .check-group .check-row button[aria-pressed=true]{box-shadow:0 1px 4px #0002}
+body .check-group .check-row button[aria-pressed=true][data-status=Pending]{background:var(--tint);color:var(--text);border-color:transparent}
+body .check-group .check-row{min-width:0;grid-template-columns:minmax(0,1fr) repeat(4,minmax(62px,max-content))}
+body .check-group .check-row button{min-width:0;white-space:normal}
+body .check-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .check-filter > *{min-width:0;max-width:100%}
+body .table-wrap{max-width:100%;overscroll-behavior-inline:contain}
+body .table-wrap td{overflow-wrap:anywhere}
+body .table-wrap td:last-child{white-space:normal}
+body .hero :is(h1,p,.eyebrow){color:#f4f7ff}
+body .metric button{min-height:44px}
+@media(max-width:767px){
+ body #access{grid-template-columns:minmax(0,1fr)}
+ body .check-group .check-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body .check-group .check-row .item-label{grid-column:1/-1}
+ body .check-selectors{grid-template-columns:minmax(0,1fr)}
+ body .table-wrap td:last-child[data-label]:not([data-label="Actions"]){justify-content:space-between;flex-wrap:nowrap}
+ body .table-wrap td:last-child[data-label]:not([data-label="Actions"])::before{content:attr(data-label)}
+ body .bar-item{grid-template-columns:minmax(58px,34%) minmax(0,1fr) minmax(22px,max-content)}
+ body .topbar>*{min-width:0;flex:0 1 auto}
+ body #sidebar nav{overscroll-behavior-inline:contain}
+}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<section id="access"><div class="access-art"><img src="./mark.svg" width="80" height="80" alt=""><p class="eyebrow">ASSETGRID / IT OPERATIONS</p><h1>Every device.<br>One clear record.</h1><p>Inventory, handover, compliance checklists and renewal planning in one workspace.</p><div class="access-feature"><span>01</span><div>IT devices <small>Track equipment, location and assignment</small></div></div><div class="access-feature"><span>02</span><div>Ready-made checklists <small>Tap pass, fail or not applicable</small></div></div><div class="access-feature"><span>03</span><div>Lifecycle operations <small>Procurement, warranties, licenses and repairs</small></div></div></div><div class="access-form"><h2>Welcome to AssetGrid</h2><p>Sign in to explore the sample workspace.</p><form id="login-form"><label>Email <input type="email" name="email" required autocomplete="off" placeholder="admin@assetgrid.com"></label><label>Password <input type="password" name="password" required autocomplete="off"></label><p id="access-message" role="alert"></p><button class="primary" type="submit">Open sample workspace →</button></form><section class="sample-account" aria-label="Shared sample account"><strong>Shared sample account</strong><code>admin@assetgrid.com</code><code>Admin#9999</code><button type="button" id="fill">Fill account details</button><p id="fill-status" role="status" hidden></p></section><p class="muted">Browser-local sample records only. Never enter real serial numbers, credentials or confidential business information. This access form is not production authentication.</p><label>Appearance <select class="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></section>
+<section id="access"><div class="access-art"><img src="./mark.svg" width="80" height="80" alt=""><p class="eyebrow">ASSETGRID / IT OPERATIONS</p><h1>Every device.<br>One clear record.</h1><p>Inventory, handover, compliance checklists and renewal planning in one workspace.</p><div class="access-feature"><span>01</span><div>IT devices <small>Track equipment, location and assignment</small></div></div><div class="access-feature"><span>02</span><div>Ready-made checklists <small>Tap pass, fail or not applicable</small></div></div><div class="access-feature"><span>03</span><div>Lifecycle operations <small>Procurement, warranties, licenses and repairs</small></div></div></div><div class="access-form"><h2>Welcome to AssetGrid</h2><p>Sign in to explore the sample workspace.</p><form id="login-form"><label>Email <input type="email" name="email" required autocomplete="off" placeholder="admin@assetgrid.com"></label><label for="asset-password">Password</label><div class="ui-password-row"><input id="asset-password" type="password" name="password" required autocomplete="off"><button class="ui-show-password" id="ui-show-password" type="button" aria-label="Show password" aria-pressed="false">Show password</button></div><p id="access-message" role="alert"></p><button class="primary" type="submit">Open sample workspace →</button></form><section class="sample-account" aria-label="Shared sample account"><strong>Shared sample account</strong><code>admin@assetgrid.com</code><code>Admin#9999</code><button type="button" id="fill">Fill account details</button><p id="fill-status" role="status" hidden></p></section><p class="muted">Browser-local sample records only. Never enter real serial numbers, credentials or confidential business information. This access form is not production authentication.</p><label>Appearance <select class="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></section>
 <div id="workspace" hidden class="layout"><aside id="sidebar"><a class="brand" href="#dashboard"><img src="./mark.svg" width="44" height="44" alt=""><span>AssetGrid<small>IT asset operations</small></span></a><p class="eyebrow">WORKSPACE</p><nav id="nav" aria-label="Main navigation"></nav><footer><p>Local sample workspace</p><button id="reset">Reset asset records</button><a href="https://github.com/Vikram-Pagadala/it-asset-management-system" target="_blank" rel="noopener noreferrer">Contribute on GitHub ↗</a></footer></aside>
 <main id="main"><header class="topbar"><button id="menu" aria-label="Toggle navigation" aria-expanded="true">☰</button><span class="crumb">Asset desk / <strong id="crumb">Overview</strong></span><button id="global" title="Global search (Ctrl/Cmd + K)">⌕ Search</button><button id="guide">Explore guide</button><label class="theme-label"><span class="sr">Appearance</span><select class="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><button id="theme-toggle" aria-label="Toggle light or dark mode">◐</button><button id="logout">Sign out</button></header><div class="content"><div class="notice" id="notice" role="status" hidden></div><div class="tools-row"><div id="wa-drafts-card" class="wa-drafts-card"><div class="wa-drafts-intro"><div><strong>IT operations message drafts</strong><span id="wa-drafts-context">Generic message templates only</span></div></div><button id="wa-drafts-open" type="button">WhatsApp drafts</button></div><div data-workforce-root data-workforce-name="AssetGrid" data-workforce-roles="IT support|Asset coordinator|Service desk"></div></div><div id="content"></div><footer class="foot">AssetGrid · Local sample workspace · Do not enter real asset or security data</footer></div></main></div>
 <dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><header><h2 id="editor-title">Record</h2><button type="button" data-close="editor" aria-label="Close editor">×</button></header><div id="fields"></div><p id="form-error" role="alert"></p><div class="actions"><button type="button" data-close="editor">Cancel</button><button class="primary" type="submit">Save record</button></div></form></dialog>
 <dialog id="tour" aria-labelledby="tour-title"><header><div><p id="tour-progress" class="eyebrow"></p><h2 id="tour-title"></h2></div><button data-close="tour" aria-label="Close guide">×</button></header><p id="tour-text"></p><div class="actions"><button id="tour-back">Back</button><button id="tour-show">Show control</button><button id="tour-next" class="primary">Next →</button></div></dialog>
 <dialog id="search-dialog" aria-labelledby="search-title"><header><h2 id="search-title">Search workspace</h2><button data-close="search-dialog" aria-label="Close search">×</button></header><label>Find a feature <input id="search-global" autocomplete="off" placeholder="Assets, checklists, repairs…"></label><div id="search-results"></div></dialog>
 <dialog id="wa-draft-dialog" aria-labelledby="wa-draft-heading"><div class="wa-draft-head"><div><p class="wa-eyebrow">COMMUNICATION / LOCAL DRAFTS</p><h2 id="wa-draft-heading">Prepare a message</h2></div><button id="wa-close" aria-label="Close message drafts">×</button></div><p>Choose a general template and open WhatsApp to choose a recipient yourself. No messages are sent from this workspace.</p><label for="wa-template">Message purpose</label><select id="wa-template"></select><label for="wa-preview">Preview (editable, local only)</label><textarea id="wa-preview" maxlength="400" rows="4" autocomplete="off"></textarea><p class="wa-note">Only unedited generic templates open in WhatsApp. Never enter personal, security or customer information. WhatsApp receives the template when opened.</p><div class="wa-draft-actions"><button id="wa-restore">Restore template</button><button id="wa-copy">Copy draft</button><button id="wa-send">Open WhatsApp ↗</button></div><p id="wa-draft-status" role="status"></p></dialog>
-<script defer src="./motion.js"></script><script type="module" src="./app.mjs"></script><script type="module" src="./wa-drafts.mjs?v=20261231-motion"></script><script type="module" src="./workforce.mjs"></script></body></html>
+<script defer src="./motion.js"></script><script type="module" src="./app.mjs"></script><script type="module" src="./wa-drafts.mjs?v=20261231-motion"></script><script type="module" src="./workforce.mjs"></script><script>(function(){const field=document.getElementById('asset-password'),button=document.getElementById('ui-show-password'),form=document.getElementById('login-form');function mask(){field.type='password';button.textContent='Show password';button.setAttribute('aria-label','Show password');button.setAttribute('aria-pressed','false')}button.addEventListener('click',()=>{const show=field.type==='password';field.type=show?'text':'password';button.textContent=show?'Hide password':'Show password';button.setAttribute('aria-label',show?'Hide password':'Show password');button.setAttribute('aria-pressed',String(show));field.focus()});form.addEventListener('submit',mask);form.addEventListener('reset',mask);document.addEventListener('click',e=>{if(e.target.closest?.('#logout'))mask()});})();</script></body></html>
