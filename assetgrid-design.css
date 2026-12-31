@@ -65,3 +65,9 @@ body dialog header{border-bottom:1px solid var(--border);padding-bottom:14px;mar
 @media(max-width:365px){body .stats{grid-template-columns:1fr}body .metric button{min-height:78px}body .hero .hero-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body.printing-asset-report{--panel:#fff;--ag-elevated:#fff;--text:#000;--muted:#333;--border:#ccc;--tint:#fff;--shadow:none;--ui-soft-depth:none}}
+
+/* Native browser placeholder contrast and icon hit areas. */
+body :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+body .topbar :is(#menu,#theme-toggle){min-width:44px;min-height:44px;justify-content:center;text-align:center}
+body .tools-row .wf-launch{background:var(--tint)!important;color:var(--accent)!important;border-color:var(--border)!important;border-radius:12px!important}
+@media(max-width:767px){body .tools-row .wf-launch{width:100%}}
