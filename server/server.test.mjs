@@ -42,7 +42,7 @@ test('real HTTP: role isolation, inventory CRUD, assignment, checks, persistence
  assert.equal((await s.request('/api/assets/'+id+'/checks','GET',undefined,manager)).body.items.find(x=>x.item==='encryption').result,'pass');
  assert.equal((await s.request('/api/backups','POST',{},manager)).status,403);
  assert.equal((await s.request('/api/assets/'+id+'/return','POST',{},staff)).status,403);
- assert.equal((await s.request('/api/assets/'+id+'/return','POST',{},manager)).status,200);assert.equal((await s.request('/api/assets/'+id+'/checks','GET',undefined,staff)).status,404);
+ assert.equal((await s.request('/api/assets/'+id+'/return','POST',{},manager)).status,200);assert.equal((await s.request('/api/assets/'+id+'/checks','GET',undefined,staff)).status,404);assert.equal((await s.request('/api/assets/'+id+'/checks','PUT',{item:'encryption',result:'fail'},staff)).status,404);
  assert.equal((await s.request('/api/assets/'+id,'PATCH',{tag:'A-001',label:'Updated',category:'Laptop',status:'in_repair'},manager)).status,200);
  assert.equal((await s.request('/api/assets/'+id,'DELETE',undefined,manager)).status,403);
  const backup=await s.request('/api/backups','POST',{},admin);assert.equal(backup.status,201);const filename=join(data,'backups',backup.body.reference+'.json');assert.equal(statSync(filename).mode&0o777,0o600);assert.doesNotMatch(readFileSync(filename,'utf8'),/test-only-unique-password!/);
